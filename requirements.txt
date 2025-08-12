@@ -7,4 +7,5 @@ pandas
 matplotlib 
 seaborn 
 duckdb
+flask
 python-multipart
