@@ -12,7 +12,16 @@ from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import JSONResponse, PlainTextResponse
 from starlette.middleware.cors import CORSMiddleware
 from groq import Groq
+from flask import Flask, jsonify
 
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello, this is my project!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
 # ----------------------------
 # Groq client (LLM interface)
 # ----------------------------
@@ -241,3 +250,4 @@ if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", "8000"))
     uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False)
+
